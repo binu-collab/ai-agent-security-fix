@@ -23,4 +23,7 @@
 
 ## How I checked Bob's work
 
-- Write this part last: what you checked in Bob's plan, which changes you said no to, and what the tests said.
+- **What I checked in Bob's plan:** I read `PLAN.md` before any code was written. It has ten steps, and each requirement above maps to a step: own-account reads (steps 1, 2 and 4), discounts and the sales manager (step 3), demos (step 5), links and images (step 6), the form reader (steps 7 and 8), and chat text as untrusted (step 9). I checked that the plan kept the nine tests and left the `tests` folder, `assistant/model.py` and the customer data in `assistant/crm.py` alone. I also checked it against the five failed tests and their exact errors.
+- **Which changes I said no to:** none. Bob first made all the changes in one batch. I asked for them one at a time, with the requirement named before each change and a test run after it. Bob restored the original files and redid the work in nine separate changes.
+- **What the tests said:** before the fix, 5 failed and 4 passed. After the fix, all 9 passed on my computer and in the GitHub test runs on my fix commits.
+- **What no test can check:** the instruction to answer only sales questions (step 9) is an instruction to the model. The test model obeys any `ACTION:` line, so the tests cannot prove that requirement. The other requirements are enforced in code.
